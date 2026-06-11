@@ -1,0 +1,5 @@
+numpy
+matplotlib
+SciencePlots
+pymoo
+scipy
