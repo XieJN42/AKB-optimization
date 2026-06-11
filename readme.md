@@ -1,4 +1,4 @@
-\# AKB Mirror Design Optimization
+# AKB Mirror Design Optimization
 
 
 
@@ -14,39 +14,27 @@ Unlike a direct full-space search over all optical variables, the proposed frame
 
 
 
-\## Features
+## Features
 
 
 
-\- Design optimization for Wolter-type AKB mirror systems.
-
-\- Support for beamline-specific constraints, including:
-
-&#x20; - source-to-focus distance,
-
-&#x20; - working-distance bounds,
-
-&#x20; - mirror-gap requirements,
-
-&#x20; - mirror-length limits,
-
-&#x20; - total AKB package length,
-
-&#x20; - grazing-incidence angle limits,
-
-&#x20; - surface-slope range limits.
-
-\- Analytical feasibility bounds for reducing the search space.
-
-\- Multi-objective optimization using an evolutionary strategy.
-
-\- Pareto-front output for comparing candidate designs.
-
-\- Utilities for evaluating focal-size estimates, mirror parameters, and constraint compliance.
+- Design optimization for Wolter-type AKB mirror systems.
+- Support for beamline-specific constraints, including:
+  - source-to-focus distance
+  - working-distance bounds
+  - mirror-gap requirements
+  - mirror-length limits
+  - total AKB package length
+  - grazing-incidence angle limits
+  - surface-slope range limits
+- Analytical feasibility bounds for reducing the search space.
+- Multi-objective optimization using an evolutionary strategy.
+- Pareto-front output for comparing candidate designs.
+- Utilities for evaluating focal-size estimates, mirror parameters, and constraint compliance.
 
 
 
-\## Background
+## Background
 
 
 
@@ -58,176 +46,84 @@ This code implements a design workflow intended to make these coupled relationsh
 
 
 
-\## Example design cases
+## Example design cases
 
 
 
 The repository includes example workflows for two representative AKB design cases:
 
+1. **Total-reflection AKB design**: A long-working-distance AKB design using total reflection, with a calculated focal size on the order of tens of nanometers under the specified beamline constraints.
+2. **Multilayer-coated AKB design**: A theoretical high-NA design case using multilayer reflection for the downstream elliptic mirrors. This example is intended to illustrate the accessible high-resolution design space of the framework. It is a numerical design study and does not imply experimental validation.
 
+## Quick Start
 
-1\. \*\*Total-reflection AKB design\*\*
-
-
-
-&#x20;  A long-working-distance AKB design using total reflection, with a calculated focal size on the order of tens of nanometers under the specified beamline constraints.
-
-
-
-2\. \*\*Multilayer-coated AKB design\*\*
-
-
-
-&#x20;  A theoretical high-NA design case using multilayer reflection for the downstream elliptic mirrors. This example is intended to illustrate the accessible high-resolution design space of the framework. It is a numerical design study and does not imply experimental validation.
-
-
-
-\## Quick start
-
-
-
-Run the jupyter-notebook file
-
-
+Run the provided Jupyter Notebook file.
 
 The output typically includes:
+- Optimized AKB design variables
+- Mirror lengths and positions
+- Grazing angles
+- Working distance
+- Estimated horizontal and vertical focal sizes
+- Pareto-front figures
 
-
-
-\* optimized AKB design variables,
-
-\* mirror lengths and positions,
-
-\* grazing angles,
-
-\* working distance,
-
-\* estimated horizontal and vertical focal sizes,
-
-\* Pareto-front figures.
-
-
-
-\## Main input parameters
-
-
+## Main Input Parameters
 
 The main design parameters include:
 
-
-
-| Parameter                        | Meaning                                     |
-
-| -------------------------------- | ------------------------------------------- |
-
-| `d\_sf`                           | Source-to-focus distance                    |
-
-| `WD\_min`, `WD\_max`               | Working-distance bounds                     |
-
-| `L\_min`, `L\_max`                 | Mirror-length bounds                        |
-
-| `L\_all\_max`                      | Maximum allowed AKB package length          |
-
-| `D12`, `D23`, `D34`              | Minimum mirror gaps                         |
-
-| `theta\_h\_min`, `theta\_h\_max`     | Grazing-angle bounds for hyperbolic mirrors |
-
-| `theta\_e\_min`, `theta\_e\_max`     | Grazing-angle bounds for elliptic mirrors   |
-
-| `slope\_range\_max`                | Allowable surface-slope range               |
-
-| `photon\_energy` or `wavelength`  | X-ray photon energy or wavelength           |
-
-
+| Parameter | Meaning |
+| --- | --- |
+| `d_sf` | Source-to-focus distance |
+| `WD_min`, `WD_max` | Working-distance bounds |
+| `L_min`, `L_max` | Mirror-length bounds |
+| `L_all_max` | Maximum allowed AKB package length |
+| `D12`, `D23`, `D34` | Minimum mirror gaps |
+| `theta_h_min`, `theta_h_max` | Grazing-angle bounds for hyperbolic mirrors |
+| `theta_e_min`, `theta_e_max` | Grazing-angle bounds for elliptic mirrors |
+| `slope_range_max` | Allowable surface-slope range |
+| `photon_energy` or `wavelength` | X-ray photon energy or wavelength |
 
 Additional constraints or penalty terms can be added to account for specific beamline requirements, metrology limits, or tolerance budgets.
 
+## Output Interpretation
 
+The optimizer returns a population of feasible or near-feasible AKB designs. The Pareto front should be interpreted as a trade-off map rather than a single best answer. In many practical cases, the final design should be selected by considering:
 
-\## Output interpretation
-
-
-
-The optimizer returns a population of feasible or near-feasible AKB designs. The Pareto front should be interpreted as a trade-off map rather than as a single best answer. In many practical cases, the final design should be selected by considering:
-
-
-
-\* horizontal and vertical focal sizes,
-
-\* working distance,
-
-\* mirror package length,
-
-\* surface-slope range,
-
-\* grazing-incidence angle margin,
-
-\* mirror-gap margin,
-
-\* coating feasibility,
-
-\* alignment and metrology tolerance.
-
-
+- Horizontal and vertical focal sizes
+- Working distance
+- Mirror package length
+- Surface-slope range
+- Grazing-incidence angle margin
+- Mirror-gap margin
+- Coating feasibility
+- Alignment and metrology tolerance
 
 The code reports both optical performance metrics and constraint margins to support this selection.
 
-
-
-\## Validation and limitations
-
-
+## Validation and Limitations
 
 The analytical bounds used in the framework are derived under grazing-incidence, near-paraxial AKB assumptions. They are used to reduce the search space and guide the optimization, not to replace optical validation.
 
-
-
 Final designs should be checked using exact conic geometry, ray tracing, and, when necessary, wave-optical propagation. 
 
+> **⚠️ Note on Plotting:** This code uses the [SciencePlots](https://github.com/garrettj403/SciencePlots) library to format figures for scientific publications. Please ensure you have it installed (`pip install SciencePlots`) and note that it **requires a working LaTeX installation** on your system to render the fonts correctly.
 
+## Citation
 
-This code uses the SciencePlots library (https://github.com/garrettj403/SciencePlots).
+If you use this code, please cite our paper:
 
+> "Geometry-constrained bilevel optimization of advanced Kirkpatrick–Baez optics: closed-form feasibility and multi-objective design," *to appear in Optics Express*.
 
+## License
 
-\## Citation
+This project is released under the MIT License. See the [LICENSE](LICENSE) file for details.
 
+## Contact
 
+For questions, bug reports, or suggestions, please open an [Issue](../../issues) on GitHub or contact:
 
-If you use this code, please cite the paper:
-“Geometry-constrained bilevel optimization of advanced Kirkpatrick–Baez optics: closed-form feasibility and multi-objective design,” to appear in Optics Express.
-
-
-
-\## License
-
-
-
-This project is released under the `MIT License` license. See `LICENSE` for details.
-
-
-
-\## Contact
-
-
-
-For questions, bug reports, or suggestions, please open an issue on GitHub or contact:
-
-
-
-```text
-
-Jianan Xie
-
-xiejn@mail.nankai.edu.cn
-
-```
-
-
-
-```
-
-```
+**Jianan Xie**  
+📧 [xiejn@mail.nankai.edu.cn](mailto:xiejn@mail.nankai.edu.cn)
 
 
 
